@@ -1,0 +1,11 @@
+{
+  "schema": "synth.project/v2",
+  "name": "tiliqua-scincoides",
+  "domain": "biosphere",
+  "work_packet": "TW-24",
+  "entity_iri": "https://ecopunk.org/entity/taxa/tiliqua-scincoides",
+  "entry_source": "source/tiliqua-scincoides.vibe",
+  "actuation_source": "source/actuation.vibe",
+  "manifest": "manifest.q42.yaml",
+  "license": "CC-BY-NC-ND-4.0"
+}

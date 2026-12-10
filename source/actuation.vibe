@@ -1,0 +1,75 @@
+import "vibe:0.1/math" as math;
+requires [capability("capability.invoke")];
+
+// tiliqua-scincoides runtime actuation. Hooks: on_spawn, on_tick, on_trigger, on_macro, summarize_observation.
+// Plan lizard. Safe-distance yield 8.0 m. Clips: CobaltBlueTongueDisplay SprawlQuadrupedWalk RestBaskAlert TailSweepBalance SafeDistanceObserve
+// Non-violent observation only. Snakes and the estuarine crocodile never close distance to harm.
+
+pure fn clamp(x: f64, lo: f64, hi: f64) -> f64 {
+    if x < lo { return lo; }
+    if x > hi { return hi; }
+    return x;
+}
+
+pure fn on_spawn(terrain_y: f64, epoch_year: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/tiliqua-scincoides",
+        domain: "biosphere",
+        grounded_datum_y_m: terrain_y,
+        mechanism_state: "rest_alert",
+        body_plan: "lizard",
+        buoyancy_specific_gravity: 1.06,
+        safe_distance_m: 8.0,
+        epoch_year: clamp(epoch_year, 2013.0, 2026.0),
+        non_violent: true
+    };
+}
+
+pure fn on_tick(speed_ms: f64, time_s: f64, wind_ms: f64) {
+    let two_pi = 6.283185307179586;
+    let breath = 0.5 + 0.5 * math.sin(two_pi * 0.45 * time_s);
+    let gait = clamp(speed_ms / 1.4, 0.0, 1.0);
+    let undulate = math.sin(two_pi * 0.8 * time_s);
+    return {
+        morph_breath_or_gill: breath,
+        clip_weight_rest: 1.0 - gait,
+        clip_weight_locomote: gait,
+        axial_phase: undulate,
+        wind_ms: clamp(wind_ms, 0.0, 16.0)
+    };
+}
+
+pure fn on_trigger(trigger_id: f64, distance_m: f64) {
+    let yield_now = if distance_m < 8.0 { 1.0 } else { 0.0 };
+    return {
+        trigger_id: trigger_id,
+        proximity_wake: yield_now,
+        named_triggers: "trigger_proximity_wake trigger_bask_thermoregulate trigger_safe_distance_observe trigger_inspect_specimen trigger_tongue_display",
+        safe_distance_yield: yield_now,
+        non_violent: true
+    };
+}
+
+pure fn on_macro(macro_id: f64, season_01: f64) {
+    return {
+        macro_id: macro_id,
+        season_01: clamp(season_01, 0.0, 1.0),
+        phenology_blend: clamp(season_01, 0.0, 1.0)
+    };
+}
+
+pure fn summarize_observation(satiety_01: f64, visitors: f64) {
+    return {
+        entity_iri: "https://ecopunk.org/entity/taxa/tiliqua-scincoides",
+        asset_class: "fauna",
+        load_01: clamp(satiety_01, 0.0, 1.0),
+        visitor_count: visitors,
+        summary: "tiliqua-scincoides lizard planted at y=0; triggers trigger_proximity_wake trigger_bask_thermoregulate trigger_safe_distance_observe trigger_inspect_specimen trigger_tongue_display"
+    };
+}
+
+let sample_spawn = on_spawn(0.0, 2024.0);
+let sample_tick = on_tick(0.2, 0.8, 1.5);
+let sample_trigger = on_trigger(1.0, 12.0);
+let sample_macro = on_macro(1.0, 0.4);
+let sample_summary = summarize_observation(0.6, 1.0);

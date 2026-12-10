@@ -1,0 +1,123 @@
+{
+  "projection": {
+    "active_harmonic_order": 12,
+    "bounds_max": [
+      0.13705000281333923,
+      0.14354999363422394,
+      0.4071800112724304
+    ],
+    "bounds_min": [
+      -0.13705000281333923,
+      0.0017900000093504786,
+      -0.15600000321865082
+    ],
+    "camera_aspect": 1.0,
+    "camera_distance": 0.9061761498451233,
+    "camera_fit_margin": 1.0800000429153442,
+    "camera_target": [
+      0.0,
+      0.07266999781131744,
+      0.1255899965763092
+    ],
+    "colors": "canonical-SurfaceReading",
+    "field_representation": "QuantizedMesh",
+    "holo_segment_count": 30,
+    "lighting": {
+      "ambient_intensity": 0.44999998807907104,
+      "clear_color": [
+        0.3400000035762787,
+        0.3400000035762787,
+        0.3400000035762787,
+        1.0
+      ],
+      "direct_intensity": 1.7999999523162842,
+      "environment_additive_fallback_rgb": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "sun_direction": [
+        0.40824830532073975,
+        0.8164966106414795,
+        0.40824830532073975
+      ]
+    },
+    "materials": "canonical-MAT1",
+    "normals": "authored",
+    "requested_camera_distance": 0.9061761498451233,
+    "screen_space_ao_available": true,
+    "screen_space_ao_radius_m": 0.05000000074505806,
+    "screen_space_ao_samples": 12,
+    "screen_space_ao_strength": 0.75,
+    "shadows_available": true,
+    "tangents": "absent-renderer-derived",
+    "texture_coordinates": "absent",
+    "triangle_count": 13440,
+    "vertex_count": 6816,
+    "vertical_tan_half_fov": 0.4142135679721832
+  },
+  "renderer": "QualiaDB webizen-render::VolumetricRenderer / PortalGpu native offscreen path",
+  "schema": "synth.native-10d-preview/v1",
+  "scope": "native readback PNG projection; not model acceptance or an adapter capability receipt",
+  "source": {
+    "bytes": 215936,
+    "path": "\\\\?\\C:\\github\\eco-intent\\tiliqua-scincoides\\dist\\tiliqua-scincoides.10d",
+    "sha256": "7073e7087cbf40b8739f130a4e169b0903438bc0cc4f9001d764f12c3c046c7f"
+  },
+  "textures": {
+    "status": "no HMC supplied; renderer fallback textures may be used"
+  },
+  "views": [
+    {
+      "bytes": 157546,
+      "camera_distance_applied": 0.9061761498451233,
+      "camera_distance_requested": 0.9061761498451233,
+      "camera_pitch": 0.2800000011920929,
+      "camera_target": [
+        0.0,
+        0.07266999781131744,
+        0.1255899965763092
+      ],
+      "camera_yaw": 0.7200000286102295,
+      "file": "three-quarter-view-assumed.png",
+      "height": 2048,
+      "sha256": "dd277587423ff5bb3902fbc97e5b5c276970e6b6d05d589fda5e3c7222c40f9e",
+      "width": 2048
+    },
+    {
+      "bytes": 168458,
+      "camera_distance_applied": 0.9061761498451233,
+      "camera_distance_requested": 0.9061761498451233,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        0.07266999781131744,
+        0.1255899965763092
+      ],
+      "camera_yaw": 1.5707963705062866,
+      "file": "side-view-assumed.png",
+      "height": 2048,
+      "sha256": "aaeb85c1d1605a31a9dfd5bae872308efca69eb3c194fd6c026d6405c7b6fed8",
+      "width": 2048
+    },
+    {
+      "bytes": 126745,
+      "camera_distance_applied": 0.9061761498451233,
+      "camera_distance_requested": 0.9061761498451233,
+      "camera_pitch": 0.11999999731779099,
+      "camera_target": [
+        0.0,
+        0.07266999781131744,
+        0.1255899965763092
+      ],
+      "camera_yaw": 0.0,
+      "file": "front-view-assumed.png",
+      "height": 2048,
+      "sha256": "1fcc281faac5a07b844dc95254c5b046edb1ef1687efc4fc0b6761009e245b08",
+      "width": 2048
+    }
+  ],
+  "work_packet": "TW-24",
+  "slug": "tiliqua-scincoides",
+  "inspected_by_generator": false
+}

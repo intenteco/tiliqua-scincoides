@@ -1,0 +1,6 @@
+@prefix eco: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://ecopunk.org/entity/taxa/tiliqua-scincoides> a eco:HerpetofaunaSpecimen ;
+    dct:title "Eastern blue-tongue lizard" ;
+    eco:primaryTaxon <https://ecopunk.org/entity/taxa/tiliqua-scincoides#taxon> .

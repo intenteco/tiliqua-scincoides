@@ -1,0 +1,22 @@
+@prefix eco: <https://ecopunk.org/ontology/biosphere#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dwc: <http://rs.tdwg.org/dwc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://ecopunk.org/entity/taxa/tiliqua-scincoides> a eco:HerpetofaunaSpecimen ;
+    dct:title "Eastern blue-tongue lizard" ;
+    dwc:scientificName "Tiliqua scincoides" ;
+    dwc:vernacularName "Eastern blue-tongue lizard" ;
+    dwc:order "Squamata" ;
+    dwc:family "Scincidae" ;
+    eco:bodyPlan "lizard" ;
+    eco:bodyLengthM "0.45"^^xsd:decimal ;
+    eco:adultMassKg "0.5"^^xsd:decimal ;
+    eco:groundContact "y_0" ;
+    eco:buoyancySpecificGravity "1.06"^^xsd:decimal ;
+    eco:safeDistanceM "8.0"^^xsd:decimal ;
+    eco:nonViolent true ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/tiliqua-scincoides#socket_ground_contact> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/tiliqua-scincoides#socket_gaze> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/tiliqua-scincoides#socket_jaw_or_gill> ;
+    eco:hasSocket <https://ecopunk.org/entity/taxa/tiliqua-scincoides#socket_inspect> .
